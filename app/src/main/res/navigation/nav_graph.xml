@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <!-- 1. Login Screen (Start Destination) -->
+    <!-- This is correctly defined as the first screen the user sees. -->
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.a8137769assignment2.ui.login.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login" >
+
+        <!-- This action defines the path from Login to Dashboard. -->
+        <!-- The popUpTo attributes correctly remove the login screen from the back stack, -->
+        <!-- so the user can't press the back button to go back to it after logging in. -->
+        <action
+            android:id="@+id/action_loginFragment_to_dashboardFragment"
+            app:destination="@id/dashboardFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- 2. Dashboard Screen -->
+    <!-- This screen is correctly defined. -->
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.example.a8137769assignment2.ui.dashboard.DashboardFragment"
+        android:label="Dashboard"
+        tools:layout="@layout/fragment_dashboard" >
+
+        <!-- This action correctly defines the path from the Dashboard list to the Details screen. -->
+        <action
+            android:id="@+id/action_dashboardFragment_to_detailsFragment"
+            app:destination="@id/detailsFragment" />
+    </fragment>
+
+    <!-- 3. Details Screen -->
+    <!-- This screen is also correctly defined. -->
+    <fragment
+        android:id="@+id/detailsFragment"
+        android:name="com.example.a8137769assignment2.ui.details.DetailsFragment"
+        android:label="Details"
+        tools:layout="@layout/fragment_details" >
+
+        <!-- This argument tag is crucial. It tells the navigation component that the -->
+        <!-- DetailsFragment expects to receive a 'selectedEntity' object of type DashboardEntity. -->
+        <!-- This is what enables Safe Args to work correctly. -->
+        <argument
+            android:name="selectedEntity"
+            app:argType="com.example.a8137769assignment2.data.model.DashboardEntity" />
+    </fragment>
+
+</navigation>
