@@ -2,8 +2,7 @@
 plugins {
     alias(libs.plugins.androidApplication) apply false
     alias(libs.plugins.jetbrainsKotlinAndroid) apply false
-    // build.gradle.kts (Project: StudentIDAssignment2)
     id("androidx.navigation.safeargs.kotlin") version "2.7.7" apply false
-    id("com.google.dagger.hilt.android") version "2.50" apply false
-
+    id("com.google.dagger.hilt.android") version "2.51.1" apply false
+    id("com.google.devtools.ksp") version "1.9.23-1.0.19" apply false
 }
